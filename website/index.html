@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nomnom</title>
+<meta name="description" content="nomnom is an allergy diary that works out which foods, ingredients and compounds are behind your reactions.">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&display=swap">
+<style>
+  :root { --paper:#f4f4f2; --ink:#111110; --muted:#6b6b66; --line:#e4e4e0; --orange:#ff5b1f; --on-orange:#2b0d00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Geist, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: 3px; }
+  header { min-height: 100svh; padding: 32px 5%; display: flex; flex-direction: column; }
+  nav { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  nav a { color: var(--ink); }
+  nav .links { display: flex; gap: 20px; }
+  .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 64px 0; }
+  .hero svg { width: min(560px, 80vw); height: auto; display: block; }
+  .tagline { margin: 0; font-size: 20px; font-weight: 300; color: var(--muted); text-align: center; }
+  .band { margin: 0 5%; background: var(--orange); border-radius: 40px; padding: 56px 6%; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; }
+  .big { margin: 0; flex: 1 1 300px; font-size: clamp(96px, 16vw, 168px); font-weight: 300; letter-spacing: -0.05em; line-height: 0.85; color: #fff; }
+  .big span { font-size: 0.38em; letter-spacing: 0; }
+  .band div { flex: 1 1 300px; color: var(--on-orange); }
+  .band small { display: block; font-size: 14px; margin-bottom: 12px; }
+  .band p { margin: 0; font-size: 22px; font-weight: 300; line-height: 1.45; }
+  main { max-width: 1080px; margin: 0 auto; padding: 96px 5% 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 48px 0; border-top: 1px solid var(--line); }
+  .row h2 { margin: 0; flex: 1 1 200px; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .row div { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 20px; font-weight: 300; line-height: 1.55; }
+  .row p { margin: 0; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 48px 5% 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer p { margin: 0; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  @media (max-width: 600px) { .band { border-radius: 28px; padding: 40px 24px; } .row div { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <nav><span>nomnom.nirjalbhurtel.com.np</span><span class="links"><a href="database.html">database</a><a href="contribute.html">contribute</a><a href="https://github.com/erwinschrodinger1/nomnom">github</a></span></nav>
+  <div class="hero">
+    <!-- Swallow wordmark: the first m has eaten the n (they share a stroke). -->
+    <svg viewBox="0 -3 706 108" role="img" aria-label="nomnom"><g fill="none" stroke="#111110" stroke-width="14"><path d="M7 100V45A38 38 0 0 1 83 45V100"/><circle cx="157" cy="50" r="45"/><path d="M231 100V39A32 32 0 0 1 295 39V100M295 39A32 32 0 0 1 359 39V100M359 39A32 32 0 0 1 423 39V100"/><circle cx="497" cy="50" r="45"/><path d="M571 100V39A32 32 0 0 1 635 39V100M635 39A32 32 0 0 1 699 39V100"/></g></svg>
+    <p class="tagline">an allergy diary that finds the cause</p>
+  </div>
+</header>
+
+<section class="band" aria-label="example result">
+  <p class="big"><span>×</span>3.1</p>
+  <div>
+    <small>example · top suspect</small>
+    <p>A reaction follows shrimp three times as often as your average meal. That's the kind of answer nomnom is built to give you.</p>
+  </div>
+</section>
+
+<main>
+  <div class="row">
+    <h2>why I built it</h2>
+    <div>
+      <p>I'm an allergy patient. When I react to something, the hard part isn't the reaction, it's working out the cause. By the time symptoms show up I've usually eaten a dozen different things that day.</p>
+      <p>Allergy tests help, but you have to know what to test for first. So I'm building the tool I wanted: log what I eat and when I react, and let the data narrow it down.</p>
+    </div>
+  </div>
+  <div class="row">
+    <h2>how it works</h2>
+    <div>
+      <p>Log a meal by typing it, scanning its barcode, or picking one of hundreds of dishes from cuisines around the world, like dal bhat, pad thai or white pasta, and tapping off anything that wasn't in yours. Save the dishes you eat often as your own. <a href="database.html">Browse the database</a>.</p>
+      <p>Every food gets a score: how much more often a reaction follows it than follows your average meal. Rice you eat every day stays near ×1. The thing you only ate on bad days rises to the top.</p>
+      <p>Fast reactions (within 2 hours) and delayed ones (up to 2 days) are scored separately. Foods are mapped to allergens and compounds such as histamine, salicylates, sulfites and pollen-related proteins, so tomato, wine and aged cheese together can point at histamine.</p>
+      <p>A year wheel shows when you react, so pollen-season patterns stand out.</p>
+    </div>
+  </div>
+  <div class="row">
+    <h2>what comes next</h2>
+    <div>
+      <p>Real pollen counts for your area, and links between pollen and the foods that cross-react with it, like birch pollen and apples.</p>
+      <p>A clear list of suspects to take to an allergist, so testing starts in the right place.</p>
+    </div>
+  </div>
+  <div class="row">
+    <h2>open source</h2>
+    <div>
+      <p>nomnom is free and open source under the MIT license. The food database gets better with every dish and every corrected mapping people send in. <a href="contribute.html">Help build it</a>, or browse the code on <a href="https://github.com/erwinschrodinger1/nomnom">GitHub</a>.</p>
+    </div>
+  </div>
+  <div class="row">
+    <h2>privacy</h2>
+    <div>
+      <p>Your meals, reactions and dishes never leave your phone. nomnom downloads its food database from this site, and looks up barcodes on Open Food Facts when you scan one.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p id="db" class="mono"><a href="database.html">database</a></p>
+  <p>Patterns, not a diagnosis. Trouble breathing or swelling: get emergency care.</p>
+</footer>
+
+<script>
+  fetch('foods.json').then(r => r.json()).then(d => {
+    const n = o => Object.keys(o || {}).length;
+    document.getElementById('db').innerHTML = `<a href="database.html">database v${d.version}</a> · ${n(d.dishes)} dishes · ${n(d.cuisines)} cuisines`;
+  }).catch(() => {});
+</script>
+</body>
+</html>
