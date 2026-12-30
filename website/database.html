@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nomnom database</title>
+<meta name="description" content="Every dish, ingredient and compound nomnom knows about, from cuisines around the world.">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&display=swap">
+<style>
+  :root { --paper:#f4f4f2; --card:#fff; --ink:#111110; --muted:#6b6b66; --line:#e4e4e0; --orange:#ff5b1f; --on-orange:#2b0d00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Geist, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 5% 80px; }
+  nav { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); }
+  nav svg { width: 96px; height: auto; display: block; }
+  h1 { margin: 72px 0 8px; font-size: clamp(40px, 7vw, 72px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
+  .lede { margin: 0 0 40px; font-size: 20px; font-weight: 300; color: var(--muted); max-width: 640px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+  .stat { background: var(--card); border-radius: 24px; padding: 20px 24px; min-width: 160px; flex: 1 1 160px; }
+  .stat b { display: block; font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.orange { background: var(--orange); }
+  .stat.orange b { color: #fff; } .stat.orange span { color: var(--on-orange); }
+  .search { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 12px 0 16px; }
+  label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input[type=search] { width: 100%; border: 0; border-radius: 20px; background: var(--card); padding: 18px 22px; font: inherit; font-size: 20px; font-weight: 300; color: var(--ink); outline: none; }
+  input[type=search]:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: 14px; height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .count { font-size: 13px; color: var(--muted); margin: 8px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  .dish { background: var(--card); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .dish header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .dish h2 { margin: 0; font-size: 19px; font-weight: 400; }
+  .dish small { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 13px; line-height: 1; padding: 8px 12px; border-radius: 999px; background: var(--paper); }
+  .tag.c { background: var(--orange); color: var(--on-orange); }
+  mark { background: none; color: var(--orange); font-weight: 500; }
+  .empty { padding: 48px 0; color: var(--muted); }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./" aria-label="nomnom home"><svg viewBox="0 -3 706 108" role="img" aria-label="nomnom"><g fill="none" stroke="#111110" stroke-width="14"><path d="M7 100V45A38 38 0 0 1 83 45V100"/><circle cx="157" cy="50" r="45"/><path d="M231 100V39A32 32 0 0 1 295 39V100M295 39A32 32 0 0 1 359 39V100M359 39A32 32 0 0 1 423 39V100"/><circle cx="497" cy="50" r="45"/><path d="M571 100V39A32 32 0 0 1 635 39V100M635 39A32 32 0 0 1 699 39V100"/></g></svg></a>
+    <span style="display: flex; gap: 20px"><a href="contribute.html">contribute</a><a href="foods.json" class="mono">foods.json</a></span>
+  </nav>
+
+  <h1>the database</h1>
+  <p class="lede">Every dish, ingredient and compound nomnom knows. The app downloads this, so it gets better without an app update.</p>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <div class="search">
+    <label class="sr" for="q">search dishes, ingredients or compounds</label>
+    <input id="q" type="search" placeholder="search a dish, ingredient or compound" autocomplete="off">
+    <div class="chips" id="cuisines" role="group" aria-label="cuisine"></div>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="list"></div>
+
+  <footer>
+    <p class="mono" id="ver">loading…</p>
+    <p>Ingredient lists are typical recipes; yours may differ. Missing a dish? <a href="contribute.html">Help add it</a>.</p>
+  </footer>
+</div>
+
+<script>
+// Same matching as the app (src/lib/analysis.js makeCompoundsOf): longest keyword wins and uses up its words.
+function makeCompoundsOf(foods) {
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const res = Object.entries(foods).sort(([a], [b]) => b.length - a.length)
+    .map(([kw, cs]) => [new RegExp(`\\b${esc(kw).replace(/y$/, '(y|ie)')}(s|es)?\\b`, 'gi'), cs]);
+  return food => {
+    let rest = food; const out = new Set();
+    for (const [re, cs] of res) { re.lastIndex = 0; if (!re.test(rest)) continue; cs.forEach(c => out.add(c)); rest = rest.replace(re, ' '); }
+    return [...out];
+  };
+}
+
+const el = id => document.getElementById(id);
+const escHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let cuisine = 'all', items = [];
+
+fetch('foods.json').then(r => r.json()).then(db => {
+  const compoundsOf = makeCompoundsOf(db.foods);
+  const cuisineOf = {};
+  for (const [c, ds] of Object.entries(db.cuisines || {})) for (const d of ds) cuisineOf[d] = c;
+  items = Object.entries(db.dishes).map(([name, ings]) => ({
+    name, ings, cuisine: cuisineOf[name] || 'other',
+    compounds: [...new Set(ings.flatMap(compoundsOf))].sort(),
+  }));
+  const compounds = new Set(Object.values(db.foods).flat());
+  el('stats').innerHTML = [
+    ['orange', items.length, 'dishes'], ['', Object.keys(db.cuisines || {}).length, 'cuisines'],
+    ['', new Set(items.flatMap(i => i.ings)).size, 'ingredients'], ['', compounds.size, 'allergens & compounds'],
+  ].map(([cls, n, l]) => `<div class="stat ${cls}"><b>${n}</b><span>${l}</span></div>`).join('');
+  el('ver').innerHTML = `database v${db.version}${db.notes ? ' · ' + escHtml(db.notes) : ''}`;
+
+  const names = ['all', ...Object.keys(db.cuisines || {}).sort()];
+  el('cuisines').innerHTML = names.map(c => `<button class="chip" type="button" aria-pressed="${c === 'all'}" data-c="${escHtml(c)}">${escHtml(c)}</button>`).join('');
+  el('cuisines').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cuisine = b.dataset.c;
+    for (const x of el('cuisines').children) x.setAttribute('aria-pressed', x === b);
+    render();
+  });
+  el('q').addEventListener('input', render);
+  render();
+}).catch(() => { el('ver').textContent = "couldn't load foods.json"; });
+
+function render() {
+  const q = el('q').value.trim().toLowerCase();
+  const hit = s => q && s.toLowerCase().includes(q);
+  const mk = s => q ? escHtml(s).replace(new RegExp(escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`) : escHtml(s);
+  const shown = items.filter(i => (cuisine === 'all' || i.cuisine === cuisine) &&
+    (!q || i.name.includes(q) || i.ings.some(hit) || i.compounds.some(hit)));
+  el('count').textContent = `${shown.length} dish${shown.length === 1 ? '' : 'es'}${q ? ` matching "${el('q').value.trim()}"` : ''}${cuisine !== 'all' ? ` in ${cuisine}` : ''}`;
+  el('list').innerHTML = shown.length ? shown.map(i => `
+    <article class="dish">
+      <header><h2>${mk(i.name)}</h2><small>${escHtml(i.cuisine)}</small></header>
+      <div class="tags">${i.ings.map(x => `<span class="tag">${mk(x)}</span>`).join('')}</div>
+      ${i.compounds.length ? `<div class="tags">${i.compounds.map(x => `<span class="tag c">${mk(x.toLowerCase())}</span>`).join('')}</div>` : ''}
+    </article>`).join('') : '<p class="empty">nothing found. try an ingredient like "peanut" or a compound like "histamine".</p>';
+}
+</script>
+</body>
+</html>
