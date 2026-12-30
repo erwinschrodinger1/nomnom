@@ -16,7 +16,7 @@
   body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Geist, system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: inherit; text-underline-offset: 3px; }
   header { min-height: 100svh; padding: 32px 5%; display: flex; flex-direction: column; }
-  nav { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  nav { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
   nav a { color: var(--ink); }
   nav .links { display: flex; gap: 20px; }
   .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 64px 0; }
@@ -27,7 +27,7 @@
   .big span { font-size: 0.38em; letter-spacing: 0; }
   .band div { flex: 1 1 300px; color: var(--on-orange); }
   .band small { display: block; font-size: 14px; margin-bottom: 12px; }
-  .band p { margin: 0; font-size: 22px; font-weight: 300; line-height: 1.45; }
+  .band div p { margin: 0; font-size: 22px; font-weight: 300; line-height: 1.45; }
   main { max-width: 1080px; margin: 0 auto; padding: 96px 5% 0; }
   .row { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 48px 0; border-top: 1px solid var(--line); }
   .row h2 { margin: 0; flex: 1 1 200px; font-size: 15px; font-weight: 400; color: var(--muted); }
@@ -35,17 +35,33 @@
   .row p { margin: 0; }
   footer { max-width: 1080px; margin: 0 auto; padding: 48px 5% 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   footer p { margin: 0; }
+  .features { max-width: 1080px; margin: 0 auto; padding: 96px 5% 0; }
+  .features > h2 { margin: 0 0 16px; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .card { background: #fff; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .card .k { font-size: 13px; color: var(--muted); }
+  .card h3 { margin: 0; font-size: 20px; font-weight: 400; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .card b { font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+  .card.dark { background: var(--ink); } .card.dark h3, .card.dark b { color: #fff; } .card.dark p, .card.dark .k { color: #b8b8b2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chips span { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); }
+  .chips span.o { background: var(--orange); color: var(--on-orange); }
+  .cta { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 18px; background: var(--ink); color: #fff !important; text-decoration: none; font-size: 16px; font-weight: 500; margin-top: 8px; align-self: flex-start; }
+  .cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  footer .links a { margin-right: 16px; }
   .mono { font-family: "Geist Mono", ui-monospace, monospace; }
-  @media (max-width: 600px) { .band { border-radius: 28px; padding: 40px 24px; } .row div { font-size: 18px; } }
+  @media (max-width: 600px) { .band { border-radius: 28px; padding: 40px 24px; } .row div { font-size: 18px; } nav .domain { display: none; } nav .links { margin-left: auto; } }
 </style>
 </head>
 <body>
 <header>
-  <nav><span>nomnom.nirjalbhurtel.com.np</span><span class="links"><a href="database.html">database</a><a href="contribute.html">contribute</a><a href="https://github.com/erwinschrodinger1/nomnom">github</a></span></nav>
+  <nav><span class="domain">nomnom.nirjalbhurtel.com.np</span><span class="links"><a href="database.html">database</a><a href="contribute.html">contribute</a><a href="https://github.com/erwinschrodinger1/nomnom">github</a></span></nav>
   <div class="hero">
     <!-- Swallow wordmark: the first m has eaten the n (they share a stroke). -->
     <svg viewBox="0 -3 706 108" role="img" aria-label="nomnom"><g fill="none" stroke="#111110" stroke-width="14"><path d="M7 100V45A38 38 0 0 1 83 45V100"/><circle cx="157" cy="50" r="45"/><path d="M231 100V39A32 32 0 0 1 295 39V100M295 39A32 32 0 0 1 359 39V100M359 39A32 32 0 0 1 423 39V100"/><circle cx="497" cy="50" r="45"/><path d="M571 100V39A32 32 0 0 1 635 39V100M635 39A32 32 0 0 1 699 39V100"/></g></svg>
     <p class="tagline">an allergy diary that finds the cause</p>
+    <a class="cta" href="#feat" style="align-self: center">see what it does</a>
   </div>
 </header>
 
@@ -54,6 +70,47 @@
   <div>
     <small>example · top suspect</small>
     <p>A reaction follows shrimp three times as often as your average meal. That's the kind of answer nomnom is built to give you.</p>
+  </div>
+</section>
+
+<section class="features" aria-labelledby="feat">
+  <h2 id="feat">what's in the app</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="k">log in seconds</span>
+      <h3>type it, scan it, or pick a dish</h3>
+      <p>Scan a barcode for the full ingredient list, or pick a dish and tap off whatever wasn't in yours. Save the dishes you eat often.</p>
+      <div class="chips"><span>dal bhat</span><span>momo</span><span>pad thai</span><span>white pasta</span></div>
+    </div>
+    <div class="card dark">
+      <span class="k">the database</span>
+      <b id="n-dishes">378</b>
+      <h3>dishes from <span id="n-cuisines">42</span> cuisines</h3>
+      <p>Every ingredient mapped to allergens and compounds, and it updates by itself, no app update needed. <a href="database.html" style="color:#fff">Browse it</a>.</p>
+    </div>
+    <div class="card">
+      <span class="k">suspects · example</span>
+      <h3>fast and delayed, separately</h3>
+      <p>Within 2 hours for classic allergies, up to 48 for intolerances. Look at foods or at what's in them.</p>
+      <div class="chips"><span class="o">shellfish ×11.5</span><span class="o">prawn ×17.6</span><span>rice ×1.0</span></div>
+    </div>
+    <div class="card">
+      <span class="k">by symptom</span>
+      <h3>hives aren't headaches</h3>
+      <p>Filter suspects to one kind of reaction, so hay-fever days don't blur what your food is doing.</p>
+      <div class="chips"><span class="o">skin / hives</span><span>headache</span><span>gut</span><span>nose / eyes</span></div>
+    </div>
+    <div class="card">
+      <span class="k">this year</span>
+      <h3>see the seasons</h3>
+      <p>A year wheel puts every reaction on its week, so pollen season and other patterns jump out.</p>
+    </div>
+    <div class="card">
+      <span class="k">your data</span>
+      <h3>export it, import it, keep it</h3>
+      <p>A spreadsheet of every meal and reaction for your own analysis, or a full backup to move to a new phone.</p>
+      <div class="chips"><span>csv</span><span>json backup</span><span>import</span></div>
+    </div>
   </div>
 </section>
 
@@ -71,7 +128,8 @@
       <p>Log a meal by typing it, scanning its barcode, or picking one of hundreds of dishes from cuisines around the world, like dal bhat, pad thai or white pasta, and tapping off anything that wasn't in yours. Save the dishes you eat often as your own. <a href="database.html">Browse the database</a>.</p>
       <p>Every food gets a score: how much more often a reaction follows it than follows your average meal. Rice you eat every day stays near ×1. The thing you only ate on bad days rises to the top.</p>
       <p>Fast reactions (within 2 hours) and delayed ones (up to 2 days) are scored separately. Foods are mapped to allergens and compounds such as histamine, salicylates, sulfites and pollen-related proteins, so tomato, wine and aged cheese together can point at histamine.</p>
-      <p>A year wheel shows when you react, so pollen-season patterns stand out.</p>
+      <p>You can narrow suspects to one kind of reaction, like hives only, and a year wheel shows when you react, so pollen-season patterns stand out.</p>
+      <p>It can't separate foods you always eat together, and it can't prove anything. It gives you a short, honest list of suspects to take to an allergist.</p>
     </div>
   </div>
   <div class="row">
@@ -79,6 +137,13 @@
     <div>
       <p>Real pollen counts for your area, and links between pollen and the foods that cross-react with it, like birch pollen and apples.</p>
       <p>A clear list of suspects to take to an allergist, so testing starts in the right place.</p>
+    </div>
+  </div>
+  <div class="row">
+    <h2>get the app</h2>
+    <div>
+      <p>nomnom is in early testing on Android. Store releases are coming; until then you can build it yourself from the code.</p>
+      <a class="cta" href="https://github.com/erwinschrodinger1/nomnom#getting-started">build it from github</a>
     </div>
   </div>
   <div class="row">
@@ -90,20 +155,22 @@
   <div class="row">
     <h2>privacy</h2>
     <div>
-      <p>Your meals, reactions and dishes never leave your phone. nomnom downloads its food database from this site, and looks up barcodes on Open Food Facts when you scan one.</p>
+      <p>Your meals, reactions and dishes never leave your phone. No accounts, no analytics, no server of ours holding your data. nomnom only goes online to download its food database from this site, and to look up a barcode on Open Food Facts when you scan one.</p>
     </div>
   </div>
 </main>
 
 <footer>
-  <p id="db" class="mono"><a href="database.html">database</a></p>
+  <p class="links"><a href="database.html">database</a><a href="contribute.html">contribute</a><a href="https://github.com/erwinschrodinger1/nomnom">github</a><span id="db" class="mono"></span></p>
   <p>Patterns, not a diagnosis. Trouble breathing or swelling: get emergency care.</p>
 </footer>
 
 <script>
   fetch('foods.json').then(r => r.json()).then(d => {
     const n = o => Object.keys(o || {}).length;
-    document.getElementById('db').innerHTML = `<a href="database.html">database v${d.version}</a> · ${n(d.dishes)} dishes · ${n(d.cuisines)} cuisines`;
+    document.getElementById('db').textContent = `database v${d.version}`;
+    document.getElementById('n-dishes').textContent = n(d.dishes);
+    document.getElementById('n-cuisines').textContent = n(d.cuisines);
   }).catch(() => {});
 </script>
 </body>
