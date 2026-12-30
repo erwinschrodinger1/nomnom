@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nomnom contribute</title>
+<meta name="description" content="nomnom is open source. Help add dishes, fix allergen mappings, report bugs or improve the app.">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&display=swap">
+<style>
+  :root { --paper:#f4f4f2; --card:#fff; --ink:#111110; --muted:#6b6b66; --line:#e4e4e0; --orange:#ff5b1f; --on-orange:#2b0d00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Geist, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 5% 80px; }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+  nav svg { width: 96px; height: auto; display: block; }
+  nav .links { display: flex; gap: 20px; }
+  h1 { margin: 72px 0 8px; font-size: clamp(40px, 7vw, 72px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
+  .lede { margin: 0 0 32px; font-size: 20px; font-weight: 300; color: var(--muted); max-width: 640px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
+  .btn { display: inline-flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 18px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; }
+  .btn.orange { background: var(--orange); color: var(--on-orange); }
+  .btn.ghost { background: var(--card); color: var(--ink); }
+  h2 { margin: 64px 0 16px; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+  .card { background: var(--card); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .card.orange { background: var(--orange); color: var(--on-orange); }
+  .card h3 { margin: 0; font-size: 20px; font-weight: 400; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .card.orange p { color: var(--on-orange); }
+  .card a { font-size: 14px; margin-top: auto; padding-top: 8px; }
+  .num { font-size: 13px; color: var(--muted); }
+  .card.orange .num { color: var(--on-orange); }
+  .rules { display: grid; gap: 1px; background: var(--line); border-radius: 28px; overflow: hidden; }
+  .rule { background: var(--card); padding: 20px 24px; display: flex; gap: 20px; }
+  .rule b { font-weight: 300; font-size: 32px; line-height: 1; color: var(--orange); min-width: 28px; }
+  .rule div p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  pre { margin: 0; background: var(--ink); color: #f2f1ec; border-radius: 28px; padding: 24px; overflow-x: auto; font: 14px/1.6 "Geist Mono", ui-monospace, monospace; }
+  pre .c { color: #9a9a93; } pre .s { color: #ffb08f; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--card); border-radius: 20px; padding: 16px 20px 16px 64px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 20px; top: 12px; font-size: 28px; font-weight: 300; color: var(--orange); }
+  code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.9em; background: var(--paper); padding: 1px 6px; border-radius: 6px; }
+  ol.steps code { background: var(--paper); }
+  footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./" aria-label="nomnom home"><svg viewBox="0 -3 706 108" role="img" aria-label="nomnom"><g fill="none" stroke="#111110" stroke-width="14"><path d="M7 100V45A38 38 0 0 1 83 45V100"/><circle cx="157" cy="50" r="45"/><path d="M231 100V39A32 32 0 0 1 295 39V100M295 39A32 32 0 0 1 359 39V100M359 39A32 32 0 0 1 423 39V100"/><circle cx="497" cy="50" r="45"/><path d="M571 100V39A32 32 0 0 1 635 39V100M635 39A32 32 0 0 1 699 39V100"/></g></svg></a>
+    <div class="links"><a href="database.html">database</a><a href="https://github.com/erwinschrodinger1/nomnom">github</a></div>
+  </nav>
+
+  <h1>help build nomnom</h1>
+  <p class="lede">nomnom is open source and free. The more dishes it knows and the more accurate its allergen mappings are, the better it gets for everyone who's trying to work out what makes them ill.</p>
+  <div class="actions">
+    <a class="btn" href="https://github.com/erwinschrodinger1/nomnom">view on github</a>
+    <a class="btn orange" href="https://github.com/erwinschrodinger1/nomnom/issues/new?template=dish.md">suggest a dish</a>
+    <a class="btn ghost" href="https://github.com/erwinschrodinger1/nomnom/blob/master/CONTRIBUTING.md">read the guidelines</a>
+  </div>
+
+  <h2>ways to help</h2>
+  <div class="grid">
+    <div class="card orange">
+      <span class="num">01 · no code needed</span>
+      <h3>add or fix a dish</h3>
+      <p>Know what really goes into momo, mole or moussaka? Tell us the typical ingredients. Every dish makes logging faster for someone.</p>
+      <a href="https://github.com/erwinschrodinger1/nomnom/issues/new?template=dish.md">suggest a dish →</a>
+    </div>
+    <div class="card">
+      <span class="num">02 · needs a source</span>
+      <h3>fix an allergen mapping</h3>
+      <p>Something counted as dairy that isn't, or a hidden allergen we miss? Send the fix with a link to a reputable source.</p>
+      <a href="https://github.com/erwinschrodinger1/nomnom/issues/new?template=dish.md">report a mapping →</a>
+    </div>
+    <div class="card">
+      <span class="num">03</span>
+      <h3>report a bug</h3>
+      <p>Tell us what happened, what you expected, and your phone. Please don't share your real history; use the sample data.</p>
+      <a href="https://github.com/erwinschrodinger1/nomnom/issues/new?template=bug_report.md">open a bug →</a>
+    </div>
+    <div class="card">
+      <span class="num">04</span>
+      <h3>improve the app</h3>
+      <p>React Native and Expo, plain JavaScript. Open an issue first for anything bigger than a fix, so we agree on the approach.</p>
+      <a href="https://github.com/erwinschrodinger1/nomnom/blob/master/CONTRIBUTING.md#development-setup">set up locally →</a>
+    </div>
+  </div>
+
+  <h2>ground rules</h2>
+  <div class="rules">
+    <div class="rule"><b>1</b><div>no medical claims without a source<p>Adding a food to an allergen or compound group needs a link to an allergy society, paper, food agency or labelling law.</p></div></div>
+    <div class="rule"><b>2</b><div>privacy is not negotiable<p>Personal data stays on the phone. No analytics, tracking, accounts or new network calls without agreement first.</p></div></div>
+    <div class="rule"><b>3</b><div>patterns, not diagnoses<p>Nothing in nomnom may tell someone a food is safe, or that they definitely have an allergy.</p></div></div>
+    <div class="rule"><b>4</b><div>be kind<p>People here are often anxious or unwell. Read the <a href="https://github.com/erwinschrodinger1/nomnom/blob/master/CODE_OF_CONDUCT.md">code of conduct</a>.</p></div></div>
+  </div>
+
+  <h2>what a dish looks like</h2>
+  <pre><span class="c"># data/build_foods.py, under CUISINES → your cuisine</span>
+<span class="s">"momo"</span>: <span class="s">"wheat flour, chicken, onion, garlic, ginger, coriander, tomato, sesame, chili"</span>,
+<span class="s">"pad thai"</span>: <span class="s">"rice noodle, prawn, egg, tofu, bean sprouts, peanut, tamarind, fish sauce, lime"</span>,
+
+<span class="c"># a phrase that's being misread goes in OVERRIDES (longest keyword wins)</span>
+<span class="s">"coconut milk"</span>: [],   <span class="c"># not dairy</span></pre>
+
+  <h2>sending a change</h2>
+  <ol class="steps">
+    <li>Fork <a href="https://github.com/erwinschrodinger1/nomnom">the repo</a> and clone it, then <code>npm install</code>.</li>
+    <li>Edit <code>data/build_foods.py</code>, then run <code>python3 data/build_foods.py</code> to regenerate <code>foods.json</code>.</li>
+    <li>Run <code>npm test</code> and <code>npx expo lint</code>; both must pass.</li>
+    <li>Open a pull request: what changed, why, and sources for any mapping. Small and focused is best.</li>
+  </ol>
+
+  <footer>
+    <p><a href="./">home</a> · <a href="database.html">database</a> · <a href="https://github.com/erwinschrodinger1/nomnom/blob/master/LICENSE">MIT license</a></p>
+    <p>Patterns, not a diagnosis. Trouble breathing or swelling: get emergency care.</p>
+  </footer>
+</div>
+</body>
+</html>
